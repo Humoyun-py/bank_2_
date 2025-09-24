@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Boshqaruv Paneli{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>👋 Xush kelibsiz, {{ session.username }}!</h2>
+        <p class="text-muted">Bu yerda siz o'z hisobingizni boshqarishingiz mumkin.</p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-header">💳 Karta Balansi</div>
+            <div class="card-body">
+                <h3 class="card-title">{{ "{:,.0f}".format(user[6]) }} so'm</h3>
+                <p class="card-text">Karta: ****{{ user[4][-4:] }}</p>
+                <a href="{{ url_for('card_operations') }}" class="btn btn-light">Karta operatsiyalari</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-header">📱 Telefon raqami</div>
+            <div class="card-body">
+                <h3 class="card-title">{{ user[3] }}</h3>
+                <p class="card-text">Telefon hisobingizni to'ldiring</p>
+                <a href="{{ url_for('phone_payment') }}" class="btn btn-light">Telefon to'lovlari</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-header">📶 WiFi hisobi</div>
+            <div class="card-body">
+                <h3 class="card-title">{{ "{:,.0f}".format(user[8]) }} so'm</h3>
+                <p class="card-text">Login: {{ user[7] }}</p>
+                <a href="{{ url_for('wifi_payment') }}" class="btn btn-light">WiFi to'lovlari</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>⚡ Tezkor Amallar</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <a href="{{ url_for('card_operations') }}" class="btn btn-outline-primary w-100 mb-2">
+                            💳 Balans ko'rish
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="{{ url_for('phone_payment') }}" class="btn btn-outline-success w-100 mb-2">
+                            📱 Telefon to'ldirish
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="{{ url_for('wifi_payment') }}" class="btn btn-outline-warning w-100 mb-2">
+                            📶 WiFi to'ldirish
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="{{ url_for('logout') }}" class="btn btn-outline-danger w-100 mb-2">
+                            🚪 Chiqish
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

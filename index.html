@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <div class="hero-section bg-primary text-white p-5 rounded">
+            <h1 class="display-4">💳 Bankomat Tizimiga Xush Kelibsiz!</h1>
+            <p class="lead">Zamonaviy va qulay bank xizmatlari - bir joyda!</p>
+            <div class="row mt-5">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <h3>💳 Karta Boshqaruvi</h3>
+                        <p>Balans ko'rish, pul qo'shish va yechish</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <h3>📱 Telefon To'lovlari</h3>
+                        <p>Telefon hisobini to'ldirish va boshqarish</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <h3>📶 WiFi Xizmatlari</h3>
+                        <p>Internet hisobini to'ldirish va nazorat qilish</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4">
+                <a class="btn btn-light btn-lg me-3" href="{{ url_for('login') }}">Tizimga Kirish</a>
+                <a class="btn btn-outline-light btn-lg" href="{{ url_for('register') }}">Ro'yxatdan o'tish</a>
+            </div>
+            <div class="mt-3">
+                <small>Demo hisob: <strong>foydalanuvchi: demo, parol: 1234</strong></small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

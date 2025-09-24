@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Telefon To'lovlari{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📱 Telefon To'lovlari</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h5>Telefon raqamingiz: <span class="text-success">{{ user[3] }}</span></h5>
+                </div>
+                
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label"><strong>To'lov turini tanlang:</strong></label>
+                        <div class="d-grid gap-2 d-md-block">
+                            <input type="radio" class="btn-check" name="action" id="top_up" value="top_up" checked>
+                            <label class="btn btn-outline-primary" for="top_up">📱 Telefonga pul tushirish</label>
+                            
+                            <input type="radio" class="btn-check" name="action" id="card_payment" value="card_payment">
+                            <label class="btn btn-outline-success" for="card_payment">💳 Kartadan to'lash</label>
+                            
+                            <input type="radio" class="btn-check" name="action" id="cash_payment" value="cash_payment">
+                            <label class="btn btn-outline-warning" for="cash_payment">💵 Naqd to'lash</label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">📞 Telefon raqami</label>
+                        <input type="text" class="form-control" id="phone" name="phone" value="{{ user[3] }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="amount" class="form-label">💵 Summa (so'm)</label>
+                        <input type="number" class="form-control" id="amount" name="amount" min="0" step="1000" placeholder="Masalan: 50000" required>
+                    </div>
+                    
+                    <div id="cardAuthFields" class="mb-3" style="display: none;">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="card_number" class="form-label">💳 Karta raqami</label>
+                                <input type="text" class="form-control" id="card_number" name="card_number" placeholder="1234567812345678">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="card_pin" class="form-label">🔐 PIN kod</label>
+                                <input type="password" class="form-control" id="card_pin" name="card_pin" maxlength="4" placeholder="4 xonali">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success w-100 py-2">✅ To'lovni amalga oshiring</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const topUp = document.getElementById('top_up');
+    const cardPayment = document.getElementById('card_payment');
+    const cashPayment = document.getElementById('cash_payment');
+    const cardAuthFields = document.getElementById('cardAuthFields');
+    
+    function toggleFields() {
+        if (cardPayment.checked) {
+            cardAuthFields.style.display = 'block';
+        } else {
+            cardAuthFields.style.display = 'none';
+        }
+    }
+    
+    topUp.addEventListener('change', toggleFields);
+    cardPayment.addEventListener('change', toggleFields);
+    cashPayment.addEventListener('change', toggleFields);
+});
+</script>
+{% endblock %}

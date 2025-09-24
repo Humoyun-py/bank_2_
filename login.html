@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Kirish{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🔐 Tizimga kirish</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Foydalanuvchi nomi</label>
+                        <input type="text" class="form-control" id="username" name="username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Parol</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Kirish</button>
+                </form>
+                <div class="mt-3 text-center">
+                    <div class="alert alert-info">
+                        <strong>Demo hisob:</strong><br>
+                        Foydalanuvchi: <strong>demo</strong><br>
+                        Parol: <strong>1234</strong>
+                    </div>
+                    <a href="{{ url_for('register') }}">Hisobingiz yo'qmi? Ro'yxatdan o'ting</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

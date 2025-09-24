@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Karta Operatsiyalari{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">💳 Karta Operatsiyalari</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h5>Joriy balans: <span class="text-primary">{{ "{:,.0f}".format(user[6]) }} so'm</span></h5>
+                </div>
+                
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Amalni tanlang:</strong></label>
+                        <div class="d-grid gap-2 d-md-block">
+                            <input type="radio" class="btn-check" name="action" id="view_balance" value="view_balance" checked>
+                            <label class="btn btn-outline-primary" for="view_balance">👀 Balans ko'rish</label>
+                            
+                            <input type="radio" class="btn-check" name="action" id="deposit" value="deposit">
+                            <label class="btn btn-outline-success" for="deposit">💰 Pul qo'shish</label>
+                            
+                            <input type="radio" class="btn-check" name="action" id="withdraw" value="withdraw">
+                            <label class="btn btn-outline-danger" for="withdraw">💸 Pul yechish</label>
+                        </div>
+                    </div>
+                    
+                    <div id="amountField" class="mb-3" style="display: none;">
+                        <label for="amount" class="form-label">💵 Summa (so'm)</label>
+                        <input type="number" class="form-control" id="amount" name="amount" min="0" step="1000" placeholder="Masalan: 100000">
+                    </div>
+                    
+                    <div id="cardAuthFields" class="mb-3" style="display: none;">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="card_number" class="form-label">💳 Karta raqami</label>
+                                <input type="text" class="form-control" id="card_number" name="card_number" placeholder="1234567812345678">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="card_pin" class="form-label">🔐 PIN kod</label>
+                                <input type="password" class="form-control" id="card_pin" name="card_pin" maxlength="4" placeholder="4 xonali">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 py-2">✅ Amalni bajaring</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const viewBalance = document.getElementById('view_balance');
+    const deposit = document.getElementById('deposit');
+    const withdraw = document.getElementById('withdraw');
+    const amountField = document.getElementById('amountField');
+    const cardAuthFields = document.getElementById('cardAuthFields');
+    
+    function toggleFields() {
+        if (deposit.checked || withdraw.checked) {
+            amountField.style.display = 'block';
+            cardAuthFields.style.display = 'block';
+        } else {
+            amountField.style.display = 'none';
+            cardAuthFields.style.display = 'none';
+        }
+    }
+    
+    viewBalance.addEventListener('change', toggleFields);
+    deposit.addEventListener('change', toggleFields);
+    withdraw.addEventListener('change', toggleFields);
+});
+</script>
+{% endblock %}
